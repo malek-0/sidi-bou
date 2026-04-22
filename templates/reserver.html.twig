@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <link rel="shortcut icon" href='./images/logo initiale.jpg' type="image/x-icon">
+    <title>Sidi Bou Said</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='menuStyle.css'>
+    <script src='main.js'></script>
+
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    color: black;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: top 0.3s ease; /* Smooth transition when hiding/showing the header */
+}
+
+.headerbar{
+    display: none;    
+}
+
+.searchicon{
+    display: block;
+}
+
+.logo img{
+    width: 80px;
+    height: 70px;
+    border-radius: 100%;
+}
+
+
+.bar{
+    display: none;
+}
+
+.srchicon{
+    display: flex;
+    align-items: center;
+    padding: 4px;
+    background-color: rgb(240, 236, 236);
+}
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+    padding: 2.5vw 7vw ;
+    background-color: rgb(181, 214, 254);
+    box-shadow: 0 2px 20px rgb(44, 39, 168);
+}
+
+.header ul{
+    display: flex;
+    align-items: center;
+}
+
+.header ul li:hover{
+    color: rgb(41, 41, 149);
+}
+
+.nav ul li{
+    padding: 0 25px;
+    font-size: 15px;
+    font-weight: bold;   
+}
+
+.account{
+    flex: 0.1;
+}
+
+.account ul{
+    display: flex;
+    justify-content: end;
+}
+
+.account ul li{
+    padding: 0 15px;
+    font-size: 18px;
+}
+
+.account .l1{
+    margin-left: 160px;
+}
+.account .l2{
+    margin-right: 160px;
+}
+
+
+.home{
+    background-color: rgb(197, 221, 251);
+    padding: 0 7vw;
+    overflow: hidden; 
+}
+
+@import url('https://fonts.googleapis.com/css?family=Roboto+Slab:400');
+@import url('https://fonts.googleapis.com/css?family=Shadows+Into+Light');
+
+::selection {
+  color: #fff;
+  background: #000732;
+}
+
+body {
+  padding-bottom: 50px;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgb(197, 221, 251);
+}
+
+h1 {
+  margin-bottom: 75px;
+  padding: 0 20vw;
+  font: 400 56px 'Roboto Slab', serif;
+  font-size: 56px;
+  text-align: center;
+  color: #fff;
+}
+h1:hover {
+    color: rgb(5, 5, 128); 
+    transition: color 0.3s ease; 
+}
+
+.form__contact {
+    max-width: max-content;
+    margin: 0 auto;
+    border-left: 30px solid white;
+    border-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz48IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDEuMS8vRU4iICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiIHdpZHRoPSI0MS44NnB4IiBoZWlnaHQ9IjUyLjMyNnB4IiB2aWV3Qm94PSIwIDAgNDEuODYgNTIuMzI2IiBlbmFibGUtYmFja2dyb3VuZD0ibmV3IDAgMCA0MS44NiA1Mi4zMjYiIHhtbDpzcGFjZT0icHJlc2VydmUiPjxwYXRoIGZpbGw9IiNjMWQ4ZmYiIGQ9Ik0wLDB2MjUuMTYzaDcuMDk3YzAuNTAxLTQuOTg5LDQuNzEyLTguODg0LDkuODMzLTguODg0YzUuNDU4LDAsOS44ODQsNC40MjUsOS44ODQsOS44ODRzLTQuNDI1LDkuODg0LTkuODg0LDkuODg0Yy01LjEyMSwwLTkuMzMyLTMuODk1LTkuODMzLTguODg0SDB2MjUuMTYzaDQxLjg2VjBIMHoiLz48L3N2Zz4=)  5% 100% repeat;
+    border-image-width: 0px 0px 0px 30px;
+    transform: translateY(100%);
+    animation: init 1s ease-in-out forwards;
+}
+
+.form__contact fieldset {
+  position: relative;
+  margin: 0;
+  padding: 30px 30px 40px 80px;
+  border: none;
+  border-radius: 0 20px 20px 0;
+  font: 24px 'Shadows Into Light', cursive;
+  background: #c1d8ff linear-gradient(rgba(0, 0, 0, .1) 1px, transparent 0) 0 20px / 100% 40px;
+}
+
+.form__contact fieldset:after {
+  position: absolute;
+  top: 0;
+  left: 50px;
+  content: '';
+  height: 100%;
+  width: 1px;
+  border-left: double #70a2fa;
+}
+
+.form__contact p {
+  margin: 0 0 40px 0;
+  line-height: 40px;
+  color: #333;
+}
+
+.form__contact span {
+  position: relative;
+  line-height: 40px;
+}
+
+.form__contact button {
+  margin-top: 40px;
+  font-size: 30px;
+  float: right;
+  border: none;
+  font-family: 'Shadows Into Light', cursive;
+  color: #042866;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.form__contact button:hover {
+  transform: translateX(10px);
+}
+
+.form__field {
+  display: inline;
+  color: #042866;
+  outline: none;
+}
+
+.form__field:empty {
+  display: inline-block;
+  color: #042866;
+}
+
+
+.field--date input[type="date"],
+.field--time input[type="time"] {
+    padding: 8px;
+    font-size: 20px;
+    border: none;
+    background-color: #c1d8ff;
+    color: white;
+}
+
+/* Focus styling for inputs */
+input[type="date"]:focus,
+input[type="time"]:focus {
+    outline: none;
+}
+
+
+svg {
+  display: none;
+}
+
+.wrapper{
+    margin-top: 140px;
+}
+
+@keyframes init {
+  75% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Sub Section */
+.sub {
+    background-color: rgb(181, 214, 254);
+    color: #d2dae2; /* Text color */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px; /* Adjusted padding */
+    margin-top: 60px;
+    margin-right: auto;
+    margin-left: auto;
+    width: 100vw; /* Full width */
+    position: relative;
+    left: 50%; /* To center the section */
+    transform: translateX(-50%); 
+    box-sizing: border-box; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    
+}
+
+.sub_head h2 {
+    font-size: 30px;
+    color: #000000; /* Changed to match footer text */
+}
+
+.sub_head span {
+    color: rgb(5, 5, 128);
+    text-decoration: underline;
+}
+
+.sub_icons {
+    display: flex; /* Use flex to align icons horizontally */
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    justify-content: center; /* Center the icons */
+    margin: 5px 0 0 300px; /* Space above and below the icons */
+}
+
+.sub_icons a {
+    text-decoration: none; /* Remove underline */
+    margin: 10px; /* Space between icons */
+    padding: 10px; /* Added padding for better clickability */
+    font-size: 30px; /* Icon font size */
+    color: rgb(5, 5, 128); /* Changed color for better contrast */
+    transition: color 0.3s ease, transform 0.3s ease; /* Smooth color and scale transition */
+    border-radius: 50%; /* Rounded corners */
+    width: 60px; /* Fixed width */
+    height: 60px; /* Fixed height */
+    display: flex; /* Use flex for centering icon */
+    align-items: center; /* Center vertically */
+    justify-content: center; /* Center horizontally */
+    background-color: rgba(244, 245, 245, 0.5); /* Light background for icons */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Slight shadow for depth */
+}
+
+.sub_icons a:hover {
+    color: rgb(66, 117, 179); /* Change color on hover */
+    transform: scale(1.1); /* Scale up the icon on hover */
+    background-color: rgba(197, 221, 251, 0.8); /* Darker background on hover */
+}
+
+/* Footer Section */
+.footer {
+    color: rgb(5, 5, 128); /* Changed text color to sub's */
+    padding: 100px 0; /* Increased padding */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    font-family: 'Arial', sans-serif;
+}
+
+.footer_1 address {
+    font-style: normal;
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgb(5, 5, 128); /* Changed text color to match sub */
+}
+
+.footer_1 address p span {
+    color: rgb(66, 117, 179); /* Changed span color */
+}
+
+.footer_2 h2 {
+    font-size: 18px;
+    color: rgb(5, 5, 128); /* Changed text color */
+}
+
+.footer_2 h2 span {
+    color: rgb(66, 117, 179); /* Changed span color */
+    font-weight: bold;
+}
+
+
+@media only screen and (max-width : 768px){
+    .menu-item{
+        width: 55%;
+        font-size: 16px;
+    }
+    .logo img{
+        width: 60px;
+        height: 50px;
+        border-radius: 100%;
+    }
+    .header .nav, .header.account{
+        display: none;
+    }
+    .bar{
+        display: block;
+        cursor: pointer;
+    }
+    .headerbar{
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        bottom: 0;
+        right: -100%;
+        transition: all 1s;
+        background-color: rgb(181, 214, 254);
+    }
+    .account{
+        display: none;
+    }
+    .headerbar .account, .headerbar .nav{
+        display: block;
+        font-size: 18px;
+    }
+    .bar .fa-xmark{
+        display: none;
+        top: 20px;
+        right: 5vw;
+        position: absolute;
+        font-size: 25px;
+    }
+    .headerbar .nav ul{
+        flex-direction: column;
+        margin-top: 10px;
+        text-align: center;
+    }
+    .headerbar .nav li{
+        width: 96vw;
+        margin: 10px 0;
+        padding: 15px 30px;
+        box-shadow: 0 2px 15px rgb(11, 16, 23);
+        font-size: 15px;
+        margin-top: 5px;
+    }
+    .headerbar .account{
+        line-height: 40px;
+        margin-top: 60px;
+        background-color: rgb(244, 245, 245); /* to modify */
+        padding: 15px;
+    }
+    .headerbar .account ul{
+        justify-content: space-between;
+    }
+    .sub{
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+    .sub_head h2{
+        font-size: 20px;
+    }
+    .sub_icons {
+        justify-content: center; /* Ensure icons are centered */
+        margin: 10px 0 0 200px; /* Reduce margin if needed */
+    }
+    .sub_icons a {
+        font-size: 20px; /* Further decrease font size */
+        width: 40px; /* Smaller width */
+        height: 40px; /* Smaller height */
+        margin: 10px; /* Reduce margin for tighter spacing */
+    }
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 50px;
+        padding: 20px;
+    }
+    .footer_2 {
+        margin-top: 20px;
+    }
+    
+    .form__contact {
+        width: 100%;
+        height: 30%;
+    }
+    .form__contact fieldset {
+        padding: 20px 10px;
+    }
+    .form__contact fieldset:after {
+        position: absolute;
+        top: 0;
+        left: 0px;
+        content: '';
+        height: 100%;
+        width: 1px;
+        border-left: double #70a2fa;
+    }
+    .form__contact fieldset p {
+        font-size: 15px;
+    }
+    .wrapper h1{
+        font-size: 35px;
+    }
+    .form__contact fieldset .button{
+        font-size: 20px;
+    }
+}
+
+
+@media only screen and (max-width : 550px){
+    .menu-item{
+        width: 70%;
+        font-size: 16px;
+    }
+    .sub{
+        justify-content: center;
+    }
+    .sub_head{
+        flex: 1;
+        text-align: center;
+    }
+    .sub_icons {
+        justify-content: center; /* Ensure icons are centered */
+        margin: 10px 0; /* Reduce margin if needed */
+    }
+    .sub_icons a {
+        font-size: 20px; /* Further decrease font size */
+        width: 40px; /* Smaller width */
+        height: 40px; /* Smaller height */
+        margin: 5px; /* Reduce margin for tighter spacing */
+    }
+
+}
+
+.form__field {
+    display: inline-block;
+    width: auto; /* Adjust width dynamically */
+    min-width: 30px; /* Optional: Set a minimum width */
+    line-height: 40px;
+    color: #0b1fb2;
+    outline: none;
+    border: none;
+    background: none;
+    font-size: inherit; /* Matches the font size */
+    font-family: inherit; /* Matches the font family */
+    padding: 0; /* Remove default padding */
+}
+
+.form__field::placeholder {
+    color: #e9e9e9; /* Placeholder color */
+}
+
+.form__field:focus {
+    border-bottom: 1px solid #70a2fa;
+    outline: none; /* Remove focus outline */
+}
+
+/* Modal Background */
+.custom-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Modal Content */
+.custom-modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    width: 60%;
+    max-width: 600px;
+}
+
+/* Modal Header */
+.custom-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.custom-modal-header h5 {
+    margin: 0;
+}
+
+.custom-modal-close {
+    font-size: 30px;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Modal Body */
+.custom-modal-body {
+    padding: 15px 0;
+}
+
+/* Modal Footer */
+.custom-modal-footer {
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+}
+
+.custom-btn-close {
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.custom-btn-close:hover {
+    background-color: #0056b3;
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+    
+    <header>
+        <div class="header">
+
+            <div class="headerbar">
+                <div class="account">
+                    <ul>
+                        <a href="{{ path('home') }}">
+                            <li>
+                                <i class="fa-solid fa-house-chimney l1"></i>
+                            </li>
+                        </a>
+                        <a href="{{ path('login') }}">
+                            <li>
+                                <i class="fa-solid fa-user l2" id="user-mb"></i>
+                            </li>
+                        </a>
+                    </ul>
+                </div>
+                <div class="nav">
+                    <ul>
+                        <a href="{{ path('home') }}">
+                            <li>Acceuil</li>
+                        </a>
+                        <a href="{{ path('propos') }}">
+                            <li>A Propos De Nous</li>
+                        </a>
+                        <a href="{{ path('menu') }}">
+                            <li>Menu</li>
+                        </a>
+                        <a href="{{ path('reserver') }}">
+                            <li>Reserver Une Table</li>
+                        </a>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="logo">
+                <img src="images/logo.png" alt="">
+            </div>
+            <div class="bar">
+                <i class="fa-solid fa-bars"></i>
+                <i class="fa-solid fa-xmark" id="hdcorss"></i>
+            </div>
+
+            <div class="nav">
+                <ul>
+                    <a href="{{ path('home') }}">
+                        <li>Acceuil</li>
+                    </a>
+                    <a href="{{ path('propos') }}">
+                        <li>A Propos De Nous</li>
+                    </a>
+                    <a href="{{ path('menu') }}">
+                        <li>Menu</li>
+                    </a>
+                    <a href="{{ path('reserver') }}">
+                        <li>Reserver Une Table</li>
+                    </a>
+                </ul>
+            </div>
+
+            <div class="account">
+                <ul>
+                    <a href="{{ path('home') }}">
+                        <li>
+                            <i class="fa-solid fa-house-chimney "></i>
+                        </li>
+                    </a>
+                    <a href="{{ path('login') }}">
+                        <li>
+                            <i class="fa-solid fa-user" id="user-lap"></i>
+                        </li>
+                    </a>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="home">
+
+        <div class="wrapper">
+            <h1>Reserver Une Table</h1>
+            
+            <form class="form__contact" action="" method="post">
+                <fieldset>
+                    <p>Bonjour, Stranger!</p>
+                    <div class="form-fields">
+                        <p>
+                            Je m'appelle <input name="nom" oninput="this.style.width = this.placeholder.length + 'ch';" type="text" class="form__field field--name" placeholder="votre nom" tabindex="1" contenteditable required>
+                            et je vous écris car je suis intéressé(e) par <input name="interet" oninput="this.style.width = this.placeholder.length + 'ch';" type="text" class="form__field field--message" placeholder="Vos petit dejeuner" tabindex="2" contenteditable required>
+                        </p>
+                        <p>
+                            Voici mon numero <input name="telephone" oninput="this.style.width = this.placeholder.length + 'ch';" type="tel" class="form__field field--email" placeholder="de telephone" tabindex="3" contenteditable required>.
+                        </p>
+                        <p>
+                            Je souhaite effectuer une réservation pour 
+                            <input name="nbrPer" oninput="this.style.width = this.placeholder.length + 'ch';" type="tel" class="form__field field--guests" placeholder="nombre de personnes" tabindex="4" contenteditable required> personne(s), le 
+                            <span class="form__field field--date" data-placeholder="date (jj/mm/aaaa)" tabindex="5" required>
+                                <input name="jour" type="date" id="date-picker" placeholder="Date" tabindex="5">
+                            </span> à 
+                            <span class="form__field field--time" data-placeholder="heure (hh:mm)" tabindex="6">
+                                <input name="heure" type="time" id="time-picker" placeholder="Heure" tabindex="6" required>
+                            </span>.
+                        </p>
+                    </div>
+                    <p>J'espère que vous me rappellerez bientôt. Merci !</p>
+                    <button type="submit" class="button" tabindex="4">Envoyer reservation &#187;</button>
+                </fieldset>
+            </form>
+            
+            
+
+            {% for message in app.flashes('success') %}
+        <div class="custom-modal" id="successModal">
+            <div class="custom-modal-content">
+                <div class="custom-modal-header">
+                    <span class="custom-modal-close" id="modalCloseBtn">&times;</span>
+                    <h5>Reservation Successful</h5>
+                </div>
+                <div class="custom-modal-body">
+                    {{ message }}
+                </div>
+                <div class="custom-modal-footer">
+                    <button id="modalCloseBtnFooter" class="custom-btn-close">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // Show the modal when the page is loaded
+            document.getElementById('successModal').style.display = 'block';
+
+            // Close modal when close button is clicked
+            document.getElementById('modalCloseBtn').onclick = function() {
+                document.getElementById('successModal').style.display = 'none';
+            }
+
+            document.getElementById('modalCloseBtnFooter').onclick = function() {
+                document.getElementById('successModal').style.display = 'none';
+            }
+
+            // Close the modal when the user clicks outside of the modal
+            window.onclick = function(event) {
+                if (event.target === document.getElementById('successModal')) {
+                    document.getElementById('successModal').style.display = 'none';
+                }
+            }
+        </script>
+    {% endfor %}
+            
+            
+            
+        </div>
+          
+        <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve">
+            <defs>
+              <filter id="blur0">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="0 0" />
+              </filter>
+              <filter id="blur1">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="0 5" />
+              </filter>
+              <filter id="blur2">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="0 10" />
+              </filter>
+              <filter id="blur3">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="0 15" />
+              </filter>
+              <filter id="blur4">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="0 20" />
+              </filter>
+            </defs>
+        </svg>
+        
+
+        
+        <div class="sub">
+            <div class="sub_icons">
+                <a href="https://www.facebook.com/sidibousaidmonastir" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/cafesidibousaidmonastir/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href=""><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+        </div>
+
+        
+        <div class="footer">
+
+            <div class="footer_1">
+                    <address>   
+                        <p><span>Address </span> <i class="fa-solid fa-arrow-right" style="color: white;"></i> Monastir, Tunisia</p>
+                        <p><span>Email </span> <i class="fa-solid fa-arrow-right" style="color: white;"></i> cafesidibousaidmonastir@gmail.com</p>
+                        <p><span>Phone Number</span> <i class="fa-solid fa-arrow-right" style="color: white;"></i>  +216 52 088 914</p>
+                    </address>
+            </div>
+
+            <div class="footer_2">
+                <p>&copy; 2024 Café Sidi Bou Said. All rights reserved.</p>
+                <h2><span>Made With </span><i class="fa-solid fa-heart" style="color: rgb(182, 210, 238);"></i></h2>
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <script>
+        const today = new Date();
+    
+        today.setDate(today.getDate() + 1);
+    
+        const day = String(today.getDate()).padStart(2, '0');
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const year = today.getFullYear();
+        const tomorrowDate = `${year}-${month}-${day}`;
+    
+        const datePicker = document.getElementById('date-picker');
+        datePicker.value = tomorrowDate; 
+        datePicker.setAttribute('min', tomorrowDate); 
+
+
+        const defaultTime = "10:00"; 
+        const timePicker = document.getElementById('time-picker');
+        timePicker.value = defaultTime;
+    </script>
+
+
+    <script>
+        const bar = document.querySelector('.fa-bars');
+        const cross = document.querySelector('#hdcorss');
+        const headerbar = document.querySelector('.headerbar');
+    
+        bar.addEventListener('click', function(){
+            setTimeout(()=>{
+                cross.style.display = 'block';
+            },200);
+            headerbar.style.right = '0%';
+        })
+    
+        cross.addEventListener('click', function(){
+            cross.style.display = 'none';
+            headerbar.style.right = '-100%'
+        })
+        
+        document.querySelectorAll('.form__field').forEach(input => {
+        input.style.width = input.placeholder.length + 'ch';
+        input.addEventListener('input', () => {
+            input.style.width = (input.value.length || input.placeholder.length) + 'ch';
+        });
+    });
+    
+    </script>
+    
+    
+    <script>
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+    
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+            // Check if user is scrolling down
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Hide header when scrolling down
+                header.style.top = '-100px'; // Adjust height based on your header's height
+            } else {
+                // Show header when scrolling up
+                header.style.top = '0';
+            }
+    
+            lastScrollTop = scrollTop;
+        });
+    </script>
+
+</body>
+</html>

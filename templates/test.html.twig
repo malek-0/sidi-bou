@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Menu</title>
+    <style>
+        .dropzone-wrapper {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            background: #f9f9f9;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .dropzone-wrapper input[type="file"] {
+            display: none;
+        }
+
+        .preview-wrapper {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .preview-wrapper img {
+            max-width: 200px;
+            display: block;
+            margin: 10px auto;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .gallery div {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+            width: 200px;
+        }
+
+        .gallery img {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Create New Menu</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="dropzone-wrapper">
+            <input type="file" name="picture" id="picture" accept="image/*" />
+            <label for="picture">Click to upload a picture</label>
+        </div>
+
+        <!-- Preview of selected image -->
+        <div class="preview-wrapper" id="preview-wrapper" style="display: none;">
+            <img id="image-preview" src="#" alt="Image Preview">
+            <button type="button" class="btn" onclick="removePreview()">Remove</button>
+        </div>
+
+        <input type="text" name="nomArticle" placeholder="Picture Name" required>
+        <input type="number" name="prixArticle" placeholder="Price" step="0.01" required>
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+
+    <h2>Uploaded Pictures</h2>
+    <div class="gallery">
+        {% for menu in menus %}
+            <div>
+                <img src="{{ asset('uploads/' ~ menu.picture) }}" alt="Menu Picture">
+                <p><strong>{{ menu.nomArticle }}</strong></p>
+                <p>${{ menu.prixArticle }}</p>
+                <form method="POST" action="{{ path('menu_delete', {id: menu.id}) }}" style="display:inline;">
+                    <button type="submit" onclick="return confirm('Are you sure you want to delete this picture?');">Delete</button>
+                </form>
+                <a href="{{ path('menu_update', {id: menu.id}) }}">Update</a>
+            </div>
+        {% else %}
+            <p>No pictures uploaded yet.</p>
+        {% endfor %}
+    </div>
+
+    <script>
+        // Handle file preview
+        const pictureInput = document.getElementById('picture');
+        const previewWrapper = document.getElementById('preview-wrapper');
+        const imagePreview = document.getElementById('image-preview');
+
+        pictureInput.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    previewWrapper.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        function removePreview() {
+            pictureInput.value = '';
+            previewWrapper.style.display = 'none';
+            imagePreview.src = '';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <link rel="shortcut icon" href='./images/logo initiale.jpg' type="image/x-icon">
+    <title>Sidi Bou Said</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='jsp.css'>
+    <script src='main.js'></script>
+</head>
+
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    color: black;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: top 0.3s ease; /* Smooth transition when hiding/showing the header */
+}
+
+
+/* Updated Header container styling */
+.header {
+    display: flex;         
+    justify-content: flex-end; /* Aligns content to the right */
+    align-items: center; /* Centers items vertically */
+    padding: 10px;
+    background-color: rgb(181, 214, 254);
+    box-shadow: 0 2px 20px rgb(44, 39, 168);
+}
+
+@keyframes slideInLeft {
+            0% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Back button animation */
+        .back-button {
+            opacity: 0;
+            transform: translateX(-100%);
+            animation: slideInLeft 0.8s ease-in-out forwards; /* Animation */
+        }
+
+        .back-button button {
+            background-color: rgb(181, 214, 254);
+            border: none;
+            color: white;
+            padding: 12px 40px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 8px;
+            cursor: pointer;
+            border-radius: 200px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .back-button button:hover {
+            background-color: rgb(150, 197, 254);
+            transform: scale(1.05);
+        }
+
+
+/* Optional: Remove link decoration */
+a {
+    text-decoration: none;
+}
+
+
+
+
+.home{
+    background-color: rgb(197, 221, 251);
+    padding: 0 7vw;
+    overflow: hidden; 
+}
+
+.menu_items {
+    margin-top: 150px;
+    margin-bottom: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.menu_head h1 {
+    margin-bottom: 75px;
+    padding: 0 20vw;
+    font: 400 56px 'Roboto Slab', serif;
+    font-size: 56px;
+    text-align: center;
+    color: #fff;
+}
+
+
+.menu_head p {
+    font-size: 18px; 
+    text-align: center; 
+    color: #2f2f2f; 
+    line-height: 1.6; 
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.menu_head h1:hover {
+    color: rgb(5, 5, 128); 
+    transition: color 0.3s ease; 
+}
+
+.menu_items .menu_elements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px; /* Spacing between items */
+    justify-items: center; /* Centers items horizontally */
+    align-items: center; /* Centers items vertically */
+    justify-content: center; /* Keep items centered */
+    width: 90%;
+}
+
+
+.menu_elements .menu {
+    position: relative; /* Needed to position elements inside */
+    background-color: white;
+    border-radius: 5px;
+    margin-bottom: 30px;
+    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.438);
+    width: 270px;
+    height: 260px;
+    overflow: hidden;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border-radius: 25px;
+}
+
+
+.menu_elements .menu:hover {
+    transform: translateY(-10px);
+    box-shadow: 10px 10px 10px rgba(0, 0, 0, 0.438);
+}
+
+/* Inner content */
+.menu_elements .menu div {
+    height: auto;
+}
+
+.menu_elements .menu img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px 5px 0 0;
+}
+
+.menu_elements .menu h2 {
+    margin: 15px 0;
+    font-size: 20px;
+    color: #333;
+}
+
+.menu_elements .menu p {
+    position: absolute;
+    bottom: 10px; /* Distance from the bottom edge */
+    right: 10px; /* Distance from the right edge */
+    font-size: 19px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #674ce0;
+}
+
+.description{
+    padding-top: 5px;
+}
+
+
+@media only screen and (max-width : 1500px){
+    .menu_items .menu_elements {
+        grid-template-columns: repeat(3, 1fr); /* Two columns for small screens */
+    }
+}
+
+@media only screen and (max-width : 1180px){
+    .menu_items .menu_elements {
+        grid-template-columns: repeat(2, 1fr); /* Two columns for small screens */
+    }
+}
+
+@media only screen and (max-width : 768px){
+    .menu_items .menu_elements {
+        grid-template-columns: repeat(1, 1fr); /* Two columns for small screens */
+    }
+    .logo img{
+        width: 60px;
+        height: 50px;
+        border-radius: 100%;
+    }
+    .header .nav, .header.account{
+        display: none;
+    }
+    .search{
+        width: 60vw;
+    }
+    .bar{
+        display: block;
+        cursor: pointer;
+    }
+    .headerbar{
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        bottom: 0;
+        right: -100%;
+        transition: all 1s;
+        background-color: rgb(181, 214, 254);
+    }
+    .account{
+        display: none;
+    }
+    .headerbar .account, .headerbar .nav{
+        display: block;
+        font-size: 18px;
+    }
+    .bar .fa-xmark{
+        display: none;
+        top: 20px;
+        right: 5vw;
+        position: absolute;
+        font-size: 25px;
+    }
+    .headerbar .nav ul{
+        flex-direction: column;
+        margin-top: 10px;
+        text-align: center;
+    }
+    .headerbar .nav li{
+        width: 96vw;
+        margin: 10px 0;
+        padding: 15px 30px;
+        box-shadow: 0 2px 15px rgb(11, 16, 23);
+        font-size: 15px;
+        margin-top: 5px;
+    }
+    .headerbar .account{
+        line-height: 40px;
+        margin-top: 60px;
+        background-color: rgb(244, 245, 245); /* to modify */
+        padding: 15px;
+    }
+    .headerbar .account ul{
+        justify-content: space-between;
+    }
+    .sub_head h2{
+        font-size: 20px;
+    }
+    .sub_icons {
+        justify-content: center; /* Ensure icons are centered */
+        margin: 10px 0 0 200px; /* Reduce margin if needed */
+    }
+    .sub_icons a {
+        font-size: 20px; /* Further decrease font size */
+        width: 40px; /* Smaller width */
+        height: 40px; /* Smaller height */
+        margin: 10px; /* Reduce margin for tighter spacing */
+    }
+    .footer {
+        flex-direction: column;
+        align-items: center;
+    }
+    .footer_2 {
+        margin-top: 20px;
+    }
+    .menu_items .menu_elements {
+        grid-template-columns: repeat(1, 1fr); /* Ensure a single column layout */
+        justify-items: center; /* Center items horizontally */
+        align-items: center; /* Center items vertically */
+    }
+
+    .menu {
+        width: 90%; /* Adjust width to fit smaller screens */
+        margin: 10px auto; /* Center each menu item */
+    }
+
+    .menu img {
+        width: 100%; /* Ensure images fit their containers */
+        height: auto; /* Maintain aspect ratio */
+        object-fit: cover;
+    }
+
+    .header {
+        padding: 5px; /* Reduce padding for a cleaner layout */
+        justify-content: center; /* Center-align header content */
+    }
+
+    .back-button button {
+        width: 100%; /* Adjust button width for smaller screens */
+        padding: 10px; /* Ensure proper padding */
+        font-size: 14px; /* Reduce font size for better fit */
+        margin-left: 100px;
+    }
+
+    .menu_head h1 {
+        font-size: 35px; /* Adjust font size for headings */
+        padding: 0 10px; /* Reduce padding */
+    }
+
+    .description {
+        text-align: center; /* Center align descriptions */
+    }
+
+    .prix {
+        font-size: 16px; /* Adjust font size for prices */
+    }
+}
+
+@media only screen and (max-width: 480px) {
+    
+}
+
+
+
+@media only screen and (max-width : 550px){
+    .menu_items .menu_elements {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .menu {
+        width: 100%;
+        height: auto;
+    }
+    .sub{
+        justify-content: center;
+    }
+    .sub_head{
+        flex: 1;
+        text-align: center;
+    }
+    .sub_icons {
+        justify-content: center; /* Ensure icons are centered */
+        margin: 10px 0; /* Reduce margin if needed */
+    }
+    .sub_icons a {
+        font-size: 20px; /* Further decrease font size */
+        width: 40px; /* Smaller width */
+        height: 40px; /* Smaller height */
+        margin: 5px; /* Reduce margin for tighter spacing */
+    }
+
+}
+
+/* CSS */
+
+.header ul{
+    margin-right: 120px;
+}
+
+
+
+@media (min-width: 768px) {
+  .button-53 {
+    padding: .75rem 3rem;
+    font-size: 1.25rem;
+  }
+}
+</style>
+<body>
+
+    <header>
+        <div class="header">
+            <ul>
+                <a href="{{ path('menu') }}">
+                    <div class="back-button">
+                        <button role="button">    
+                            Retourner Au Menu &nbsp; &nbsp;<i class="fas fa-long-arrow-alt-left"></i>
+                        </button>
+                    </div>
+                </a>
+            </ul>
+        </div>
+    </header>  
+
+
+
+    <div class="home">
+
+
+        <div class="menu_items">
+      
+            <div class="menu_head">
+                <h1>Nos Petit Dejeuner</h1>
+            </div>
+
+            <div class="menu_elements">
+
+            <div class="menu">
+                <div>
+                    <img src="images/cesar1.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div>
+                    <img src="images/risotto.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Fruits de mer sautés <br> à l'ail</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+            
+            <div class="menu">
+                <div>
+                    <img src="images/pizza.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+            
+            <div class="menu">
+                <div>
+                    <img src="images/cesar1.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div>
+                    <img src="images/ananas.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+            
+            <div class="menu">
+                <div>
+                    <img src="images/pizza.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div>
+                    <img src="images/cesar1.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div>
+                    <img src="images/ananas.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+            
+            <div class="menu">
+                <div>
+                    <img src="images/pizza.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+            
+            <div class="menu">
+                <div>
+                    <img src="images/cesar1.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+
+            <div class="menu">
+                <div>
+                    <img src="images/ananas.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+            
+            <div class="menu">
+                <div>
+                    <img src="images/pizza.jpg" alt="">
+                </div>
+                <div class="description">
+                    <h2>Pizza Tonnara</h2>
+                    <p class="prix">22DT</p>
+                </div>
+            </div>
+
+        </div>
+
+        </div>
+
+
+    </div>
+
+
+
+<script>
+    const bar = document.querySelector('.fa-bars');
+    const cross = document.querySelector('#hdcorss');
+    const headerbar = document.querySelector('.headerbar');
+
+    bar.addEventListener('click', function(){
+        setTimeout(()=>{
+            cross.style.display = 'block';
+        },200);
+        headerbar.style.right = '0%';
+    })
+
+    cross.addEventListener('click', function(){
+        cross.style.display = 'none';
+        headerbar.style.right = '-100%'
+    })
+    
+
+</script>
+
+
+<script>
+    let lastScrollTop = 0;
+    const header = document.querySelector('header');
+
+    window.addEventListener('scroll', function() {
+        let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+        // Check if user is scrolling down
+        if (scrollTop > lastScrollTop && scrollTop > 100) {
+            // Hide header when scrolling down
+            header.style.top = '-100px'; // Adjust height based on your header's height
+        } else {
+            // Show header when scrolling up
+            header.style.top = '0';
+        }
+
+        lastScrollTop = scrollTop;
+    });
+</script>
+
+    
+</body>
+</html>
+
+
